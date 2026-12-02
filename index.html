@@ -402,5 +402,32 @@ applyMode();renderRank();if(S.status==='celebrating')showWinner();
 let hx=0;setInterval(()=>{hx=(hx+1)%COUNTRIES.length;const c=COUNTRIES[hx];const ar=c.cmds.find(k=>/[\u0600-\u06FF]/.test(k));$('#hEx').textContent=(hx%2?'!'+ar:'!'+c.cmds[0])+' '+c.flag;},2500);
 setInterval(tick,250);tick();requestAnimationFrame(frame);
 </script>
+<style>
+#rotate{display:none!important}
+@media (orientation:portrait){
+#app{padding:calc(env(safe-area-inset-top) + 6vh) 6px 14vh;grid-template-rows:auto auto 1fr;gap:6px}
+header{padding:6px 10px;gap:6px}
+#title{font-size:5.4vw;letter-spacing:1px}
+#slogan{font-size:2.9vw}
+.hbox{flex-direction:column;gap:4px}
+.chip{font-size:2.8vw;padding:3px 8px}
+#timer{font-size:8.5vw;min-width:auto}
+footer{grid-row:2;height:auto}
+main{grid-row:3;grid-template-columns:1fr;grid-template-rows:1fr auto;gap:6px}
+.fd{font-size:3.2vw;padding:6px 10px;max-width:85%}
+.fd.hint{display:none}
+#rank{padding:6px}
+#howto{display:flex;flex-wrap:wrap;justify-content:center;gap:2px 12px;padding:6px 8px}
+#howto .ht{width:100%;font-size:3.4vw;margin-bottom:2px}
+#howto .st{font-size:3.1vw;margin:1px 0}
+#rank h3{font-size:3.3vw;margin:4px}
+#rlist{flex:0 0 auto}
+.rr{flex:0 0 auto;font-size:3.4vw;padding:3px 6px}
+.rr:nth-child(n+6){display:none}
+.nm{display:none}
+.cb{display:flex;flex-direction:row-reverse;align-items:center}
+.cb .fl{position:static;font-size:.9em;margin:0 2px}
+}
+</style>
 </body>
 </html>
