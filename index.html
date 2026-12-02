@@ -2,208 +2,43 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no">
-<title>سباق الهدايا</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>ARAB FLAGS RACE</title>
 <style>
-  body{margin:0;background:#0d1117;color:#fff;font-family:Tahoma,Arial,sans-serif;overflow:hidden}
-  #wrap{padding:14px;height:100vh;box-sizing:border-box;display:flex;flex-direction:column;gap:8px}
-  h1{margin:0;text-align:center;font-size:5vmin}
-  #status{text-align:center;font-size:2.2vmin;opacity:.75}
-  #lanes{flex:1;display:flex;flex-direction:column;gap:8px}
-  .lane{flex:1;position:relative;background:#161b22;border-radius:12px;overflow:hidden;border:3px solid #30363d}
-  .finish{position:absolute;top:0;bottom:0;left:6%;width:12px;
-    background:repeating-linear-gradient(0deg,#fff 0 12px,#000 12px 24px)}
-  .info{position:absolute;top:6px;right:12px;font-size:2.6vmin}
-  .who{opacity:.8}
-  .score{position:absolute;bottom:6px;right:12px;font-size:2.4vmin;opacity:.85}
-  .car{position:absolute;top:50%;right:2%;transform:translateY(-40%);font-size:8vmin;transition:right .6s ease-out}
-  #winner{position:fixed;inset:0;display:none;align-items:center;justify-content:center;
-    flex-direction:column;background:rgba(0,0,0,.85);font-size:8vmin;text-align:center}
-  #winner small{font-size:3.5vmin;opacity:.8;margin-top:12px}
-  #setup{position:fixed;inset:0;background:#0d1117;display:flex;flex-direction:column;
-    align-items:center;justify-content:center;gap:14px;z-index:10}
-  #setup input{width:80%;max-width:420px;padding:14px;font-size:18px;border-radius:10px;border:1px solid #444;
-    background:#161b22;color:#fff;text-align:right}
-  #setup button{width:80%;max-width:420px;padding:14px;font-size:18px;border-radius:10px;border:0;cursor:pointer}
-  #start{background:#2ea043;color:#fff} #test{background:#30363d;color:#fff}
-</style>
-</head>
-<body>
-
-<div id="setup">
-  <h2>🏁 إعداد السباق</h2>
-  <input id="user" placeholder="اسم حسابك في تيك توك (بدون @)" autocapitalize="off" autocorrect="off">
-  <input id="key" placeholder="مفتاح EulerStream API" autocapitalize="off" autocorrect="off">
-  <button id="start">ابدأ</button>
-  <button id="test">تجربة بدون بث</button>
-</div>
-
-<div id="wrap">
-  <h1>🏁 سباق الهدايا</h1>
-  <div id="status"></div>
-  <div id="lanes"></div>
-</div>
-<div id="winner"><div id="winText"></div><small id="winCount"></small></div>
-
-<script type="module">
-// ====== الإعدادات ======
-const CONFIG = {
-  goal: 300,          // النقاط المطلوبة للفوز
-  useCoins: true,     // true = النقاط بعدد الكوينز، false = كل هدية بنقطة
-  resetSeconds: 10,   // ثواني قبل السباق الجديد
-  lanes: [
-    { name: "الأحمر", gift: "Rose",         color: "#e5534b" },
-    { name: "الأزرق", gift: "TikTok",       color: "#539bf5" },
-    { name: "الأخضر", gift: "Finger Heart", color: "#57ab5a" },
-    { name: "الأصفر", gift: "Doughnut",     color: "#daaa3f" }
-  ]
-};
-// ======================
-
-const $ = id => document.getElementById(id);
-const scores = CONFIG.lanes.map(() => 0);
-const streaks = {};
-let finished = false, testMode = false, lastGift = '';
-
-CONFIG.lanes.forEach((l, i) => {
-  const d = document.createElement('div');
-  d.className = 'lane';
-  d.style.borderColor = l.color;
-  d.innerHTML = `<div class="finish"></div>
-    <div class="info"><b style="color:${l.color}">${l.name}</b> — هدية: ${l.gift} <span class="who"></span></div>
-    <div class="car">🏎️</div><div class="score"></div>`;
-  d.addEventListener('click', () => { if (testMode) addPoints(i, 10, 'تجربة'); });
-  $('lanes').appendChild(d);
-  l.el = d;
-});
-
-function render() {
-  CONFIG.lanes.forEach((l, i) => {
-    const p = Math.min(scores[i] / CONFIG.goal, 1);
-    l.el.querySelector('.car').style.right = (2 + p * 86) + '%';
-    l.el.querySelector('.score').textContent = scores[i] + ' / ' + CONFIG.goal;
-  });
-}
-
-function addPoints(i, pts, who) {
-  if (finished || pts <= 0) return;
-  scores[i] += pts;
-  if (who) CONFIG.lanes[i].el.querySelector('.who').textContent = '| آخر داعم: ' + who;
-  render();
-  if (scores[i] >= CONFIG.goal) win(i);
-}
-
-function win(i) {
-  finished = true;
-  const l = CONFIG.lanes[i];
-  $('winText').textContent = '🏆 فاز الفريق ' + l.name + '!';
-  $('winText').style.color = l.color;
-  $('winner').style.display = 'flex';
-  let s = CONFIG.resetSeconds;
-  $('winCount').textContent = 'سباق جديد بعد ' + s + ' ثواني';
-  const t = setInterval(() => {
-    s--;
-    $('winCount').textContent = 'سباق جديد بعد ' + s + ' ثواني';
-    if (s <= 0) { clearInterval(t); reset(); }
-  }, 1000);
-}
-
-function reset() {
-  scores.fill(0);
-  CONFIG.lanes.forEach(l => l.el.querySelector('.who').textContent = '');
-  $('winner').style.display = 'none';
-  finished = false;
-  render();
-}
-
-function setStatus(t) {
-  $('status').textContent = t + (lastGift ? '  |  آخر هدية وصلت: ' + lastGift : '');
-}
-
-// ---- قراءة الهدايا (مرنة لأكثر من صيغة) ----
-function flatten(m) {
-  if (Array.isArray(m)) return m.flatMap(flatten);
-  if (m && Array.isArray(m.messages)) return m.messages.flatMap(flatten);
-  return m ? [m] : [];
-}
-function isGift(it) {
-  const d = it.data || it;
-  return /gift/i.test(it.type || it.event || '') || d.giftId !== undefined;
-}
-function onGift(it) {
-  const d = it.data || it;
-  const gd = d.giftDetails || d.gift || {};
-  const name = String(gd.giftName || gd.name || d.giftName || '').trim();
-  const diamonds = Number(gd.diamondCount || gd.diamond_count || d.diamondCount || 1);
-  const count = Number(d.repeatCount || d.comboCount || 1);
-  const end = d.repeatEnd === true || d.repeatEnd === 1 || d.repeatEnd === '1';
-  const user = (d.user && (d.user.nickname || d.user.uniqueId)) || d.nickname || d.uniqueId || '';
-  const gid = d.giftId || gd.id || name;
-
-  if (name) { lastGift = name; setStatus('متصل ✅'); }
-
-  // نحسب الزيادة فقط عشان الكومبو ما ينحسب مرتين
-  const key = user + '_' + gid;
-  const delta = count - (streaks[key] || 0);
-  streaks[key] = count;
-  if (end) delete streaks[key];
-  if (delta <= 0) return;
-
-  const i = CONFIG.lanes.findIndex(l => l.gift.toLowerCase() === name.toLowerCase());
-  if (i < 0) return;
-  addPoints(i, delta * (CONFIG.useCoins ? diamonds : 1), user);
-}
-function handle(text) {
-  let m; try { m = JSON.parse(text); } catch { return; }
-  flatten(m).filter(isGift).forEach(onGift);
-}
-
-// ---- الاتصال بـ EulerStream ----
-async function buildUrl(user, key) {
-  try {
-    const sdk = await import('https://esm.sh/@eulerstream/euler-websocket-sdk');
-    return sdk.createWebSocketUrl({ uniqueId: user, apiKey: key });
-  } catch {
-    return 'wss://ws.eulerstream.com?uniqueId=' + encodeURIComponent(user) +
-           '&apiKey=' + encodeURIComponent(key);
-  }
-}
-
-async function connect(user, key) {
-  setStatus('جاري الاتصال...');
-  const ws = new WebSocket(await buildUrl(user, key));
-  ws.onopen = () => setStatus('متصل ✅ — بانتظار الهدايا');
-  ws.onmessage = e => {
-    if (typeof e.data === 'string') handle(e.data);
-    else if (e.data && e.data.text) e.data.text().then(handle);
-  };
-  ws.onclose = e => {
-    if (e.code === 4401 || e.code === 4403) { setStatus('❌ المفتاح غير صحيح أو ما عندك صلاحية'); return; }
-    if (e.code === 4404) { setStatus('البث مو شغال — ابدأ البث، بحاول كل 10 ثواني'); setTimeout(() => connect(user, key), 10000); return; }
-    if (e.code === 4429) { setStatus('اتصالات كثيرة — بحاول بعد 30 ثانية'); setTimeout(() => connect(user, key), 30000); return; }
-    setStatus('انقطع الاتصال — بحاول مرة ثانية...');
-    setTimeout(() => connect(user, key), 5000);
-  };
-}
-
-// حفظ البيانات على جهازك فقط
-try { $('user').value = localStorage.getItem('race_user') || ''; $('key').value = localStorage.getItem('race_key') || ''; } catch {}
-
-$('start').onclick = () => {
-  const user = $('user').value.trim().replace(/^@/, '');
-  const key = $('key').value.trim();
-  if (!user || !key) { alert('اكتب اسم الحساب والمفتاح'); return; }
-  try { localStorage.setItem('race_user', user); localStorage.setItem('race_key', key); } catch {}
-  $('setup').style.display = 'none';
-  connect(user, key);
-};
-$('test').onclick = () => {
-  testMode = true;
-  $('setup').style.display = 'none';
-  setStatus('وضع التجربة — انقر على أي مسار');
-};
-
-render();
-</script>
-</body>
-</html>
+:root{--bg:#07070f;--panel:#10101c;--line:#23233a;--neon:#00e5ff;--pink:#ff2bd6;--gold:#ffd23f;--txt:#f2f4ff;--cs:20px;--rs:13px}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--txt);font-family:-apple-system,"SF Arabic",Tahoma,sans-serif;overflow:hidden;-webkit-user-select:none;user-select:none}
+#app{height:100vh;height:100dvh;display:grid;grid-template-rows:auto 1fr auto;padding:8px;gap:8px}
+header{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:6px 14px;background:linear-gradient(90deg,#140a26,#071826);border:1px solid var(--line);border-radius:14px;box-shadow:0 0 18px #00e5ff22}
+#title{font-weight:900;font-size:clamp(18px,3vw,34px);letter-spacing:2px;color:#fff;text-shadow:0 0 8px var(--neon),0 0 20px var(--pink);direction:ltr;cursor:pointer}
+#slogan{font-size:clamp(11px,1.4vw,15px);color:#9fe9ff}
+.hbox{display:flex;align-items:center;gap:10px}
+.chip{padding:6px 12px;border-radius:999px;font-size:clamp(11px,1.4vw,15px);font-weight:700;border:1px solid var(--line);background:#0b0b16;white-space:nowrap}
+.chip.ok{color:#3dff9a;border-color:#3dff9a66;box-shadow:0 0 10px #3dff9a44}
+.chip.warn{color:var(--gold);border-color:#ffd23f66}
+.chip.bad{color:#ff5470;border-color:#ff547066}
+.chip.test{color:#fff;background:#d01e5a;border-color:#ff5c8a}
+#timer{font-variant-numeric:tabular-nums;font-weight:900;font-size:clamp(22px,4vw,44px);color:var(--gold);text-shadow:0 0 10px #ffd23f88;direction:ltr;min-width:3.4em;text-align:center}
+#timer.low{color:#ff4d6d;text-shadow:0 0 12px #ff4d6d}
+main{display:grid;grid-template-columns:1fr minmax(170px,22%);gap:8px;min-height:0}
+#track{position:relative;background:repeating-linear-gradient(90deg,#0c0c17 0 70px,#10101d 70px 140px);border:1px solid var(--line);border-radius:14px;overflow:hidden;box-shadow:inset 0 0 40px #000,0 0 16px #ff2bd622}
+#lanes{position:absolute;inset:0;display:flex;flex-direction:column}
+.startline{position:absolute;top:0;bottom:0;right:8px;width:5px;background:#3dff9a;box-shadow:0 0 12px #3dff9a;z-index:1}
+.finishline{position:absolute;top:0;bottom:0;left:26px;width:12px;background:repeating-linear-gradient(0deg,#fff 0 8px,#000 8px 16px);box-shadow:0 0 14px #fff8;z-index:1}
+.lane{flex:1;position:relative;border-bottom:1px dashed #ffffff14;min-height:0}
+.lane.boost{background:linear-gradient(270deg,transparent,#00e5ff22,transparent)}
+.car{position:absolute;right:14px;top:50%;display:flex;align-items:center;gap:4px;transform:translate(0,-50%);will-change:transform;white-space:nowrap;z-index:2}
+.nm{font-size:calc(var(--cs)*.55);font-weight:700;opacity:.92}
+.cb{position:relative;font-size:var(--cs);line-height:1}
+.cb .fl{position:absolute;top:-.25em;left:.28em;font-size:.55em;filter:drop-shadow(0 0 2px #000)}
+.cb .sp{position:absolute;left:0;bottom:-.35em;font-size:.32em;color:var(--neon);font-weight:800;direction:ltr}
+.car.fast .cb{filter:drop-shadow(0 0 6px var(--neon))}
+.spk,.smk{position:absolute;top:50%;pointer-events:none;border-radius:50%;z-index:1}
+.spk{width:5px;height:5px;background:var(--neon);box-shadow:0 0 8px var(--neon);animation:spk .6s forwards}
+.smk{width:10px;height:10px;background:#9998;animation:smk .7s forwards}
+@keyframes spk{from{transform:translate(0,-50%);opacity:1}to{transform:translate(var(--dx),calc(-50% + var(--dy)));opacity:0}}
+@keyframes smk{from{transform:translate(0,-50%) scale(.6);opacity:.7}to{transform:translate(var(--dx),calc(-50% + var(--dy))) scale(2.4);opacity:0}}
+#rank{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:6px;display:flex;flex-direction:column;min-height:0}
+#rank h3{margin:2px 4px 6px;font-size:clamp(12px,1.5vw,16px);color:var(--neon)}
+#rlist{flex:1;display:flex;flex-direction:column
