@@ -41,4 +41,366 @@ main{display:grid;grid-template-columns:1fr minmax(170px,22%);gap:8px;min-height
 @keyframes smk{from{transform:translate(0,-50%) scale(.6);opacity:.7}to{transform:translate(var(--dx),calc(-50% + var(--dy))) scale(2.4);opacity:0}}
 #rank{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:6px;display:flex;flex-direction:column;min-height:0}
 #rank h3{margin:2px 4px 6px;font-size:clamp(12px,1.5vw,16px);color:var(--neon)}
-#rlist{flex:1;display:flex;flex-direction:column
+#rlist{flex:1;display:flex;flex-direction:column;min-height:0}
+.rr{flex:1;display:flex;align-items:center;gap:6px;padding:0 6px;border-radius:6px;font-size:var(--rs);min-height:0}
+.rr .n{width:1.6em;opacity:.6;text-align:center}
+.rr .c{flex:1;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.rr .p{font-weight:800;color:var(--gold);font-variant-numeric:tabular-nums}
+.rr .g{opacity:.7;font-size:.85em;min-width:2.8em;text-align:left}
+.rr.top1{background:#ffd23f22;box-shadow:inset 0 0 0 1px #ffd23f88}
+.rr.top2{background:#c0c8ff18}.rr.top3{background:#ff9a5a18}
+#howto{background:linear-gradient(135deg,#1a0f33,#062433);border:1px solid #00e5ff66;border-radius:12px;padding:8px 10px;margin-bottom:6px;box-shadow:0 0 12px #00e5ff33}
+#howto .ht{font-weight:900;color:var(--neon);font-size:clamp(12px,1.5vw,16px);margin-bottom:4px;text-align:center}
+#howto .st{display:flex;align-items:center;gap:6px;font-size:clamp(11px,1.35vw,15px);margin:3px 0}
+#howto .num{flex:0 0 auto;width:1.6em;height:1.6em;border-radius:50%;background:var(--pink);display:flex;align-items:center;justify-content:center;font-weight:900;font-size:.85em}
+#howto .ex{direction:ltr;color:var(--gold);font-weight:900;background:#0008;padding:1px 8px;border-radius:8px}
+footer{display:flex;gap:8px;overflow:hidden;height:clamp(40px,7vh,56px)}
+.fd{flex:0 0 auto;max-width:42%;display:flex;align-items:center;padding:0 14px;border-radius:12px;background:var(--panel);border:1px solid var(--line);font-size:clamp(12px,1.6vw,17px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;animation:pop .35s}
+.fd.hint{color:#9fe9ff;border-color:#00e5ff55}
+.fd.big{border-color:var(--pink);box-shadow:0 0 14px #ff2bd666}
+.fd.test{border-color:#ff5c8a}
+@keyframes pop{from{transform:scale(.8);opacity:0}to{transform:none;opacity:1}}
+#bigfx{position:fixed;inset:0;display:none;align-items:center;justify-content:center;pointer-events:none;z-index:20}
+#bigfx.show{display:flex;animation:bfx 2.6s forwards}
+.bf{text-align:center;padding:20px 40px;border-radius:24px;background:#0a0a18e0;border:2px solid var(--pink);box-shadow:0 0 40px var(--pink),0 0 80px #00e5ff66;font-size:clamp(18px,3vw,32px);font-weight:800}
+.bfl{font-size:clamp(60px,12vw,140px)}.bfg{color:var(--gold)}
+@keyframes bfx{0%{opacity:0;transform:scale(.5)}12%{opacity:1;transform:scale(1.08)}20%{transform:scale(1)}80%{opacity:1}100%{opacity:0;transform:scale(1.1)}}
+#testBanner{position:fixed;top:50%;left:42%;transform:translate(-50%,-50%) rotate(-12deg);font-size:11vw;color:#ff2b6a30;font-weight:900;pointer-events:none;z-index:3;display:none;direction:ltr;white-space:nowrap}
+#winner{position:fixed;inset:0;display:none;flex-direction:column;align-items:center;justify-content:center;background:radial-gradient(circle,#1a1030 0%,#05050b 75%);z-index:30;overflow:hidden;text-align:center}
+#winner.show{display:flex}
+#winner::before{content:"";position:absolute;inset:-50%;background:repeating-conic-gradient(#ffd23f14 0 10deg,transparent 10deg 20deg);animation:spin 25s linear infinite}
+#winner>*{position:relative}
+#wRound{font-size:clamp(16px,2.4vw,26px);color:#9fe9ff}
+#wFlag{font-size:min(30vmin,260px);line-height:1.1;animation:pulse 1.6s ease-in-out infinite}
+#wName{font-size:clamp(30px,6vw,72px);font-weight:900;color:var(--gold);text-shadow:0 0 20px #ffd23f99}
+#wStats{font-size:clamp(18px,3vw,34px);margin-top:6px}
+#wCount{margin-top:16px;opacity:.7;font-size:clamp(14px,2vw,20px)}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes pulse{50%{transform:scale(1.08)}}
+#admin{position:fixed;inset:0;background:#05050bf8;z-index:50;display:none;overflow:auto;-webkit-overflow-scrolling:touch;padding:16px;-webkit-user-select:text;user-select:text}
+#admin.show{display:block}
+#admin h2{margin:4px 0 10px;color:var(--neon)}
+.sec{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:12px}
+.sec h3{margin:0 0 10px;font-size:18px;color:var(--gold)}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:8px}
+.row label{min-width:190px;font-size:16px}
+#admin input,#admin select,#admin textarea{font-size:17px;padding:12px;border-radius:10px;border:1px solid #444;background:#0b0b16;color:#fff;flex:1;min-width:160px}
+#admin textarea{min-height:80px;direction:ltr;text-align:left}
+#admin button{font-size:17px;padding:14px 18px;border-radius:12px;border:0;background:#2a2a44;color:#fff;font-weight:700;cursor:pointer}
+#admin button.g{background:#1f8f4e}#admin button.r{background:#b3263f}#admin button.b{background:#1d5fbf}#admin button.p{background:#8a1f7a}
+.warnbox{background:#3a0d16;border:1px solid #ff5470;color:#ffb3c0;padding:12px;border-radius:12px;margin-bottom:12px;font-size:16px}
+.list{max-height:280px;overflow:auto;font-size:14px;line-height:1.7}
+.hrow{border-bottom:1px solid var(--line);padding:6px 0}
+.cmds{font-size:14px;line-height:1.9;direction:ltr;text-align:left}
+#rotate{position:fixed;inset:0;background:#05050b;z-index:60;display:none;align-items:center;justify-content:center;font-size:22px;text-align:center;padding:30px}
+@media (orientation:portrait) and (max-width:1100px){#rotate{display:flex}}
+</style>
+</head>
+<body>
+<div id="app">
+  <header>
+    <div>
+      <div id="title">ARAB FLAGS RACE</div>
+      <div id="slogan">دعمك يسرّع علم دولتك!</div>
+    </div>
+    <div class="hbox">
+      <span id="conn" class="chip bad">⚪ غير متصل</span>
+      <span id="round" class="chip">الجولة 1</span>
+    </div>
+    <div id="timer">05:00</div>
+  </header>
+  <main>
+    <div id="track">
+      <div class="startline"></div>
+      <div class="finishline"></div>
+      <div id="lanes"></div>
+    </div>
+    <div id="rank">
+      <div id="howto">
+        <div class="ht">🏁 كيف تدعم دولتك؟</div>
+        <div class="st"><span class="num">1</span><span>اكتب في الشات <span class="ex" id="hEx">!oman 🇴🇲</span></span></div>
+        <div class="st"><span class="num">2</span><span>أرسل هدية 🎁</span></div>
+        <div class="st"><span class="num">3</span><span>سيارة دولتك تتقدم 🏎️💨</span></div>
+      </div>
+      <h3>🏆 الترتيب</h3><div id="rlist"></div>
+    </div>
+  </main>
+  <footer id="feed"><div class="fd hint">✍️ اكتب في الشات: ! واسم دولتك — مثل !oman أو !عمان</div></footer>
+</div>
+
+<div id="testBanner">TEST MODE</div>
+<div id="bigfx"></div>
+<div id="winner"><div id="wRound"></div><div id="wFlag"></div><div id="wName"></div><div id="wStats"></div><div id="wCount"></div></div>
+<div id="rotate">🔄 لف الآيباد بالعرض</div>
+
+<div id="admin">
+  <h2>⚙️ لوحة التحكم</h2>
+  <div class="warnbox">⚠️ لا تفتح هذي اللوحة وأنت تبث شاشتك، لأن المشاهدين بيشوفونها. اضبط كل شي قبل البث.</div>
+
+  <div class="sec"><h3>الاتصال بـ TikTok LIVE</h3>
+    <div class="row"><label>الحالة:</label><b id="aConn"></b></div>
+    <div class="row"><label>اسم حسابك (بدون @)</label><input id="aUser" autocapitalize="off" autocorrect="off"></div>
+    <div class="row"><label>مفتاح EulerStream</label><input id="aKey" type="password" autocapitalize="off" autocorrect="off"></div>
+    <div class="row"><button class="g" id="bLive">🟢 تشغيل الاتصال الحقيقي</button><button class="p" id="bTest">🧪 وضع الاختبار</button><button class="r" id="bOff">⏹ إيقاف الاتصال</button></div>
+    <small>الاتصال عبر EulerStream، وهي خدمة غير رسمية وليست API من تيك توك. أوقف الاتصال لما تخلص البث عشان ما تستهلك حد الطلبات اليومي.</small>
+  </div>
+
+  <div class="sec"><h3>الجولة</h3>
+    <div class="row"><label>الحالة:</label><b id="aRound"></b></div>
+    <div class="row"><button id="bPause">⏸ إيقاف مؤقت</button><button id="bResume" class="g">▶️ استئناف</button><button id="bEnd" class="b">🏁 إنهاء الآن وإعلان الفائز</button><button id="bRestart" class="r">🔄 إعادة الجولة من الصفر</button></div>
+    <div class="row"><label>مدة الجولة (دقائق)</label><input id="aDur" type="number" min="1" step="0.5"></div>
+    <div class="row"><label>مدة شاشة الفائز (ثواني)</label><input id="aCeleb" type="number" min="5"></div>
+    <small>تغيير المدة يطبّق من الجولة الجاية، أو اضغط "إعادة الجولة".</small>
+  </div>
+
+  <div class="sec"><h3>النقاط والمؤثرات</h3>
+    <div class="row"><label>نقاط الوصول لخط النهاية</label><input id="aScale" type="number" min="10"></div>
+    <div class="row"><label>هدية كبيرة من (نقطة)</label><input id="aBig" type="number" min="1"></div>
+    <div class="row"><label>المؤثرات البصرية</label><select id="aFx"><option value="1">تشغيل</option><option value="0">إيقاف</option></select></div>
+    <div class="row"><label>تعديل نقاط هدايا معينة</label><textarea id="aOvr" placeholder="Rose=5&#10;Galaxy=1500"></textarea></div>
+    <small>النقاط الافتراضية = قيمة الهدية بالكوينز كما تصل من تيك توك. السطر Rose=5 يعني كل وردة بـ 5 نقاط.</small>
+  </div>
+
+  <div class="sec"><h3>اختيار الدولة</h3>
+    <div class="row"><label>انتظار قبل تغيير الدولة (ثواني)</label><input id="aCool" type="number" min="0"></div>
+    <small>0 = ما يقدر يغيّر دولته إلا في الجولة الجاية.</small>
+    <div class="cmds" id="aCmds"></div>
+  </div>
+
+  <div class="sec"><h3>🧪 تجربة الهدايا (في وضع الاختبار فقط)</h3>
+    <div class="row"><label>الدولة</label><select id="tCountry"></select></div>
+    <div class="row"><button id="tSmall">🌹 هدية صغيرة (1)</button><button id="tMid">🎁 متوسطة (99)</button><button id="tBig" class="p">🚀 كبيرة (500)</button><button id="tCombo" class="b">🔥 كومبو ×5</button></div>
+  </div>
+
+  <div class="sec"><h3>سجل الهدايا</h3><div class="list" id="aLog"></div></div>
+  <div class="sec"><h3>سجل الجولات</h3><div class="list" id="aHist"></div></div>
+
+  <div class="sec"><h3>تصفير</h3>
+    <div class="row"><button class="r" id="rChoices">مسح اختيارات المشاهدين</button><button class="r" id="rHist">مسح سجل الجولات</button><button class="r" id="rLog">مسح سجل الهدايا</button><button class="r" id="rPass">تغيير كلمة المرور</button></div>
+  </div>
+
+  <div class="row"><button class="g" id="bSave" style="flex:1">💾 حفظ وإغلاق</button></div>
+</div>
+
+<script type="module">
+const COUNTRIES=[
+['sa','السعودية','🇸🇦',['saudi','ksa','السعودية','سعودي']],
+['om','عُمان','🇴🇲',['oman','عمان','عماني']],
+['ae','الإمارات','🇦🇪',['uae','emirates','الامارات']],
+['kw','الكويت','🇰🇼',['kuwait','الكويت']],
+['qa','قطر','🇶🇦',['qatar','قطر']],
+['bh','البحرين','🇧🇭',['bahrain','البحرين']],
+['ye','اليمن','🇾🇪',['yemen','اليمن']],
+['iq','العراق','🇮🇶',['iraq','العراق']],
+['jo','الأردن','🇯🇴',['jordan','الاردن']],
+['ps','فلسطين','🇵🇸',['palestine','فلسطين']],
+['lb','لبنان','🇱🇧',['lebanon','لبنان']],
+['sy','سوريا','🇸🇾',['syria','سوريا']],
+['eg','مصر','🇪🇬',['egypt','مصر']],
+['sd','السودان','🇸🇩',['sudan','السودان']],
+['ly','ليبيا','🇱🇾',['libya','ليبيا']],
+['tn','تونس','🇹🇳',['tunisia','تونس']],
+['dz','الجزائر','🇩🇿',['algeria','الجزائر']],
+['ma','المغرب','🇲🇦',['morocco','المغرب']],
+['mr','موريتانيا','🇲🇷',['mauritania','موريتانيا']],
+['so','الصومال','🇸🇴',['somalia','الصومال']],
+['dj','جيبوتي','🇩🇯',['djibouti','جيبوتي']],
+['km','جزر القمر','🇰🇲',['comoros','القمر','جزر القمر']]
+].map(([id,ar,flag,cmds])=>({id,ar,flag,cmds}));
+
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const LS={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch{return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch{}}};
+const norm=s=>String(s).toLowerCase().replace(/[\u064B-\u0652\u0640]/g,'').replace(/[أإآ]/g,'ا').replace(/ة/g,'ه').trim();
+const CMD={};COUNTRIES.forEach(c=>c.cmds.forEach(k=>CMD[norm(k)]=c.id));
+const BYID=Object.fromEntries(COUNTRIES.map(c=>[c.id,c]));
+
+const DEF={user:'',key:'',mode:'off',duration:300,celebrate:15,trackScale:1000,bigGift:100,effects:true,cooldown:60,overrides:'',pass:''};
+let cfg=Object.assign({},DEF,LS.get('afr_cfg',{}));
+let S=LS.get('afr_state',null);
+let history=LS.get('afr_hist',[]);
+let glog=LS.get('afr_log',[]);
+let OVR={};
+const saveCfg=()=>{LS.set('afr_cfg',cfg);OVR=parseOvr();};
+let saveT;const saveS=()=>{clearTimeout(saveT);saveT=setTimeout(()=>LS.set('afr_state',S),300)};
+const saveNow=()=>{clearTimeout(saveT);LS.set('afr_state',S)};
+function parseOvr(){const m={};String(cfg.overrides).split(/\n|,/).forEach(l=>{const [k,v]=l.split('=');if(k&&v!==undefined&&v.trim()!==''&&!isNaN(+v))m[norm(k)]=+v});return m}
+OVR=parseOvr();
+const blank=()=>{const o={};COUNTRIES.forEach(c=>o[c.id]=0);return o};
+function newRound(n){S={round:n,status:'running',endAt:Date.now()+cfg.duration*1000,remain:0,pts:blank(),cnt:blank(),choices:(S&&S.choices)||{},test:cfg.mode==='test',celebEnd:0,winner:null};saveNow();resetPos();rankDirty=true;}
+
+const lanes={};let W=0;const START=14,FIN=40;let rankDirty=true;
+function buildLanes(){const box=$('#lanes');COUNTRIES.forEach(c=>{const l=document.createElement('div');l.className='lane';
+ l.innerHTML=`<div class="car"><span class="nm">${c.ar}</span><span class="cb">🏎️<span class="fl">${c.flag}</span><span class="sp"></span></span></div>`;
+ box.appendChild(l);lanes[c.id]={el:l,car:l.querySelector('.car'),nmEl:l.querySelector('.nm'),sp:l.querySelector('.sp'),pos:0,x:0,cw:60,nw:30,lastSpark:0,lastSp:-1};});}
+function layout(){const r=$('#lanes').getBoundingClientRect();W=r.width;const lh=r.height/COUNTRIES.length;
+ document.documentElement.style.setProperty('--cs',Math.max(12,Math.min(30,lh*.78))+'px');
+ const rh=$('#rlist').getBoundingClientRect().height/COUNTRIES.length;
+ document.documentElement.style.setProperty('--rs',Math.max(10,Math.min(18,rh*.6))+'px');
+ requestAnimationFrame(()=>COUNTRIES.forEach(c=>{const L=lanes[c.id];L.cw=L.car.offsetWidth;L.nw=L.nmEl.offsetWidth+4;}));}
+const target=id=>Math.min(S.pts[id]/Math.max(1,cfg.trackScale),1);
+function resetPos(){COUNTRIES.forEach(c=>{if(lanes[c.id])lanes[c.id].pos=target(c.id)})}
+let lastT=performance.now();
+function frame(t){const dt=Math.min(64,t-lastT);lastT=t;
+ for(const c of COUNTRIES){const L=lanes[c.id];const tg=target(c.id);const diff=tg-L.pos;
+  if(Math.abs(diff)>0.0004)L.pos+=diff*Math.min(1,dt/500);else L.pos=tg;
+  L.x=L.pos*Math.max(0,W-START-FIN-L.cw);
+  L.car.style.transform=`translate(${-L.x}px,-50%)`;
+  const sp=Math.round(Math.max(0,diff)*2400);
+  if(sp!==L.lastSp){L.lastSp=sp;L.sp.textContent=sp>0?sp+' km/h':'';L.car.classList.toggle('fast',sp>60);}
+  if(cfg.effects&&sp>20&&t-L.lastSpark>(sp>120?60:150)){L.lastSpark=t;spark(L,sp>120);}
+ }
+ requestAnimationFrame(frame);}
+function spark(L,big){const s=document.createElement('i');s.className=big&&Math.random()<.4?'smk':'spk';
+ s.style.right=(START+L.x+L.nw)+'px';s.style.setProperty('--dx',(10+Math.random()*30)+'px');s.style.setProperty('--dy',(Math.random()*16-8)+'px');
+ L.el.appendChild(s);setTimeout(()=>s.remove(),750);}
+function renderRank(){const arr=COUNTRIES.map(c=>({c,p:S.pts[c.id],g:S.cnt[c.id]})).sort((a,b)=>b.p-a.p||b.g-a.g);
+ $('#rlist').innerHTML=arr.map((r,i)=>`<div class="rr ${i<3&&r.p>0?'top'+(i+1):''}"><span class="n">${i+1}</span><span class="c">${r.c.flag} ${r.c.ar}</span><span class="p">${r.p}</span><span class="g">🎁${r.g}</span></div>`).join('');}
+function feed(html,cls=''){const f=$('#feed');const d=document.createElement('div');d.className='fd '+cls;d.innerHTML=html;
+ const hint=f.querySelector('.hint');hint?hint.after(d):f.prepend(d);while(f.children.length>6)f.lastChild.remove();}
+function setConn(text,cls){const e=$('#conn');e.textContent=text;e.className='chip '+cls;$('#aConn').textContent=text;}
+
+function showTime(ms){const s=Math.ceil(ms/1000);$('#timer').textContent=(S.status==='paused'?'⏸ ':'')+String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0');
+ $('#timer').classList.toggle('low',s<=30&&S.status==='running');}
+function tick(){const now=Date.now();
+ if(S.status==='running'){const rem=Math.max(0,S.endAt-now);showTime(rem);if(rem<=0)finishRound();}
+ else if(S.status==='paused')showTime(S.remain);
+ else if(S.status==='celebrating'){const r=Math.max(0,S.celebEnd-now);$('#wCount').textContent='الجولة الجديدة بعد '+Math.ceil(r/1000)+' ثانية';if(r<=0)startNext();}
+ $('#round').textContent='الجولة '+S.round;
+ if(rankDirty){rankDirty=false;renderRank();}}
+function finishRound(){if(S.status==='celebrating')return;
+ const arr=COUNTRIES.map(c=>({id:c.id,p:S.pts[c.id],g:S.cnt[c.id]})).sort((a,b)=>b.p-a.p||b.g-a.g);
+ const w=arr[0].p>0?arr[0]:null;
+ const rec={round:S.round,date:new Date().toISOString(),winner:w&&w.id,pts:w?w.p:0,gifts:w?w.g:0,test:!!S.test,ranking:arr.filter(r=>r.p>0)};
+ history.unshift(rec);history=history.slice(0,300);LS.set('afr_hist',history);
+ S.status='celebrating';S.celebEnd=Date.now()+cfg.celebrate*1000;S.winner=rec;saveNow();showWinner();}
+function showWinner(){const r=S.winner;if(!r)return;
+ if(r.winner){const c=BYID[r.winner];$('#wFlag').textContent=c.flag;$('#wName').textContent='🏆 '+c.ar;$('#wStats').textContent=`${r.pts} نقطة • ${r.gifts} هدية`;}
+ else{$('#wFlag').textContent='🏁';$('#wName').textContent='انتهت الجولة';$('#wStats').textContent='ما وصل دعم في هذي الجولة';}
+ $('#wRound').textContent='الجولة '+r.round+(r.test?' (TEST)':'');$('#winner').classList.add('show');}
+function startNext(){$('#winner').classList.remove('show');newRound(S.round+1);}
+
+const streaks={};const seen=new Set();
+function remember(k){if(seen.has(k))return false;seen.add(k);if(seen.size>2000)seen.delete(seen.values().next().value);return true;}
+function userOf(d){const u=d.user||{};const uid=String(u.uniqueId||u.userId||d.uniqueId||d.userId||u.nickname||'?');return {uid,nick:u.nickname||d.nickname||uid};}
+function logGift(e){glog.unshift(e);glog=glog.slice(0,150);LS.set('afr_log',glog);if($('#admin').classList.contains('show'))renderLog();}
+function onChat(d,test){
+ if(!test&&cfg.mode!=='live')return;
+ const txt=String(d.comment||d.content||'').trim();const m=txt.match(/^[!！]\s*(.+)$/);if(!m)return;
+ const id=CMD[norm(m[1])]||CMD[norm(m[1].split(/\s+/)[0])];if(!id)return;
+ const {uid,nick}=userOf(d);const prev=S.choices[uid];const c=BYID[id];
+ if(prev&&prev.c===id)return;
+ if(prev&&prev.r===S.round){
+  if(cfg.cooldown===0){feed(`⛔ ${esc(nick)}: تقدر تغيّر دولتك الجولة الجاية`);return;}
+  const left=cfg.cooldown*1000-(Date.now()-prev.t);if(left>0){feed(`⏳ ${esc(nick)}: انتظر ${Math.ceil(left/1000)} ثانية لتغيير دولتك`);return;}}
+ S.choices[uid]={c:id,t:Date.now(),r:S.round};saveS();
+ feed(`✅ ${esc(nick)} يدعم ${c.flag} ${c.ar}`,test?'test':'');}
+function onGift(d,test){
+ if(test&&cfg.mode!=='test')return; if(!test&&cfg.mode!=='live')return;
+ const gd=d.giftDetails||d.gift||{};
+ const gname=String(gd.giftName||gd.name||d.giftName||'هدية').trim();
+ const dc=Number(gd.diamondCount||gd.diamond_count||d.diamondCount||0);
+ const count=Number(d.repeatCount||d.comboCount||1);
+ const end=d.repeatEnd===true||d.repeatEnd===1||d.repeatEnd==='1';
+ const gid=String(d.giftId||gd.id||gname);
+ const {uid,nick}=userOf(d);
+ const mid=(d.common&&(d.common.msgId||d.common.msg_id))||d.msgId;
+ if(mid&&!remember('g'+mid+'_'+count+'_'+end))return;
+ const key=uid+'_'+gid;const delta=count-(streaks[key]||0);streaks[key]=count;if(end)delete streaks[key];
+ if(delta<=0)return;
+ const base=OVR[norm(gname)]!==undefined?OVR[norm(gname)]:(dc>0?dc:1);
+ const pts=base*delta;
+ const entry={t:Date.now(),u:nick,g:gname,n:delta,dc,pts,test,c:null,note:''};
+ if(dc<=0&&OVR[norm(gname)]===undefined)entry.note='قيمة الهدية لم تصل، احتُسبت بنقطة';
+ if(S.status!=='running'){entry.note='وصلت والجولة غير شغالة، لم تُحتسب';logGift(entry);feed(`⏳ ${esc(nick)} أرسل ${esc(gname)} بين الجولات`,test?'test':'');return;}
+ const ch=S.choices[uid];
+ if(!ch){entry.note='المشاهد لم يختر دولة';logGift(entry);feed(`🎁 ${esc(nick)} أرسل ${esc(gname)}، اكتب !اسم_دولتك عشان تنحسب هداياك`,test?'test':'');return;}
+ const c=BYID[ch.c];entry.c=c.id;
+ if(test)S.test=true;
+ S.pts[c.id]+=pts;S.cnt[c.id]+=delta;saveS();rankDirty=true;logGift(entry);
+ const L=lanes[c.id];L.el.classList.add('boost');setTimeout(()=>L.el.classList.remove('boost'),900);
+ const big=pts>=cfg.bigGift;
+ feed(`🎁 ${esc(nick)} أرسل ${esc(gname)}${delta>1?' ×'+delta:''} لدولة ${c.flag} ${c.ar}! <b style="color:var(--gold)">&nbsp;+${pts}</b>`,(big?'big ':'')+(test?'test':''));
+ if(big&&cfg.effects){const b=$('#bigfx');b.innerHTML=`<div class="bf"><div class="bfl">${c.flag}</div><div>${esc(nick)}</div><div class="bfg">${esc(gname)} 🚀 +${pts}</div></div>`;b.classList.remove('show');void b.offsetWidth;b.classList.add('show');}}
+function flatten(m){if(Array.isArray(m))return m.flatMap(flatten);if(m&&Array.isArray(m.messages))return m.messages.flatMap(flatten);if(m&&Array.isArray(m.events))return m.events.flatMap(flatten);return m&&typeof m==='object'?[m]:[];}
+function route(it,test){const d=it.data||it;const t=String(it.type||it.event||it.name||'');
+ if(/gift/i.test(t)||d.giftId!==undefined||d.giftDetails)return onGift(d,test);
+ if(/chat|comment/i.test(t)||typeof d.comment==='string')return onChat(d,test);}
+function handleText(txt,test){let m;try{m=JSON.parse(txt)}catch{return}flatten(m).forEach(it=>{try{route(it,test)}catch(e){console.error(e)}});}
+
+let ws=null,wsWant=false,retryT=null,backoff=5000;
+async function buildUrl(){try{const sdk=await import('https://esm.sh/@eulerstream/euler-websocket-sdk');return sdk.createWebSocketUrl({uniqueId:cfg.user,apiKey:cfg.key});}
+ catch{return 'wss://ws.eulerstream.com?uniqueId='+encodeURIComponent(cfg.user)+'&apiKey='+encodeURIComponent(cfg.key);}}
+function schedule(ms,txt){setConn(txt,'warn');clearTimeout(retryT);retryT=setTimeout(()=>{if(wsWant)connectLive()},ms);}
+async function connectLive(){clearTimeout(retryT);
+ if(!cfg.user||!cfg.key){setConn('⚠️ أدخل الحساب والمفتاح','warn');return;}
+ wsWant=true;setConn('⏳ جاري الاتصال...','warn');const url=await buildUrl();if(!wsWant)return;
+ try{ws=new WebSocket(url)}catch{schedule(15000,'🔴 خطأ — إعادة المحاولة');return;}
+ ws.onopen=()=>{backoff=5000;setConn('🟢 LIVE متصل','ok')};
+ ws.onmessage=e=>{if(typeof e.data==='string')handleText(e.data,false);else if(e.data&&e.data.text)e.data.text().then(t=>handleText(t,false)).catch(()=>{});};
+ ws.onclose=e=>{ws=null;if(!wsWant)return;const c=e.code;
+  if(c===4401||c===4403){wsWant=false;setConn('❌ المفتاح غير صحيح','bad');return;}
+  if(c===4404){schedule(30000,'🟡 البث مو شغال — إعادة المحاولة');return;}
+  if(c===4429){schedule(60000,'🟡 اتصالات كثيرة — انتظار');return;}
+  if(c===4005){schedule(30000,'🟡 انتهى البث');return;}
+  schedule(backoff,'🔴 انقطع — إعادة الاتصال');backoff=Math.min(backoff*2,60000);};}
+function disconnect(){wsWant=false;clearTimeout(retryT);if(ws){try{ws.close()}catch{}ws=null;}}
+function applyMode(){disconnect();$('#testBanner').style.display=cfg.mode==='test'?'block':'none';
+ if(cfg.mode==='live')connectLive();
+ else if(cfg.mode==='test'){setConn('🧪 TEST MODE','test');S.test=true;saveS();}
+ else setConn('⚪ غير متصل','bad');}
+
+function tev(uid,gname,dc,rc,end){return {type:'WebcastGiftMessage',data:{giftId:'t_'+gname,repeatCount:rc,repeatEnd:end,giftDetails:{giftName:gname,diamondCount:dc,giftType:1},user:{uniqueId:uid,nickname:'TEST'},common:{msgId:'t'+Math.random()}}};}
+function testGift(dc,gname,combo){if(cfg.mode!=='test'){alert('شغّل وضع الاختبار أولاً');return;}
+ const cid=$('#tCountry').value;const uid='TEST_'+cid;
+ route({type:'WebcastChatMessage',data:{comment:'!'+BYID[cid].cmds[0],user:{uniqueId:uid,nickname:'TEST'}}},true);
+ if(!combo){route(tev(uid,gname,dc,1,false),true);route(tev(uid,gname,dc,1,true),true);return;}
+ let i=1;const iv=setInterval(()=>{route(tev(uid,gname,dc,i,false),true);if(++i>5){clearInterval(iv);route(tev(uid,gname,dc,5,true),true);}},350);}
+
+let taps=[];
+$('#title').addEventListener('click',()=>{const n=Date.now();taps=taps.filter(t=>n-t<2500);taps.push(n);if(taps.length>=5){taps=[];openAdmin();}});
+function openAdmin(){
+ if(!cfg.pass){const p=prompt('أنشئ كلمة مرور للوحة التحكم:');if(!p)return;cfg.pass=p;saveCfg();}
+ else{const p=prompt('كلمة المرور:');if(p!==cfg.pass){if(p!==null)alert('كلمة المرور غير صحيحة');return;}}
+ fillAdmin();$('#admin').classList.add('show');}
+function fillAdmin(){$('#aUser').value=cfg.user;$('#aKey').value=cfg.key;$('#aDur').value=cfg.duration/60;$('#aCeleb').value=cfg.celebrate;
+ $('#aScale').value=cfg.trackScale;$('#aBig').value=cfg.bigGift;$('#aFx').value=cfg.effects?'1':'0';$('#aOvr').value=cfg.overrides;$('#aCool').value=cfg.cooldown;
+ $('#aRound').textContent='الجولة '+S.round+' — '+({running:'شغالة',paused:'متوقفة مؤقتاً',celebrating:'شاشة الفائز'}[S.status]||S.status);
+ renderLog();renderHist();}
+function readAdmin(){cfg.user=$('#aUser').value.trim().replace(/^@/,'');cfg.key=$('#aKey').value.trim();
+ cfg.duration=Math.max(60,Math.round(parseFloat($('#aDur').value||5)*60));cfg.celebrate=Math.max(5,parseInt($('#aCeleb').value||15));
+ cfg.trackScale=Math.max(10,parseInt($('#aScale').value||1000));cfg.bigGift=Math.max(1,parseInt($('#aBig').value||100));
+ cfg.effects=$('#aFx').value==='1';cfg.overrides=$('#aOvr').value;const cd=parseInt($('#aCool').value);cfg.cooldown=isNaN(cd)?60:Math.max(0,cd);saveCfg();}
+function renderLog(){$('#aLog').innerHTML=glog.length?glog.map(e=>{const c=e.c&&BYID[e.c];return `<div class="hrow">${new Date(e.t).toLocaleTimeString('ar-OM')} — <b>${esc(e.u)}</b>: ${esc(e.g)} ×${e.n} (كوينز: ${e.dc||'؟'}) ${c?'→ '+c.flag+' '+c.ar+' +'+e.pts:''} ${e.test?'<b style="color:#ff5c8a">TEST</b>':''} ${e.note?'<br><small style="color:#ffd23f">'+esc(e.note)+'</small>':''}</div>`}).join(''):'لا توجد هدايا بعد';}
+function renderHist(){$('#aHist').innerHTML=history.length?history.map(h=>{const c=h.winner&&BYID[h.winner];
+ return `<div class="hrow"><b>الجولة ${h.round}${h.test?' (TEST)':''}</b> — ${c?c.flag+' '+c.ar+' • '+h.pts+' نقطة • '+h.gifts+' هدية':'بدون فائز'}<br><small>${new Date(h.date).toLocaleString('ar-OM')}</small><br><small>${h.ranking.map((r,i)=>(i+1)+'. '+BYID[r.id].flag+' '+BYID[r.id].ar+' '+r.p).join(' | ')}</small></div>`}).join(''):'لا توجد جولات بعد';}
+$('#bLive').onclick=()=>{readAdmin();cfg.mode='live';saveCfg();applyMode();fillAdmin();};
+$('#bTest').onclick=()=>{readAdmin();cfg.mode='test';saveCfg();applyMode();fillAdmin();};
+$('#bOff').onclick=()=>{cfg.mode='off';saveCfg();applyMode();fillAdmin();};
+$('#bPause').onclick=()=>{if(S.status==='running'){S.remain=Math.max(0,S.endAt-Date.now());S.status='paused';saveNow();}fillAdmin();};
+$('#bResume').onclick=()=>{if(S.status==='paused'){S.endAt=Date.now()+S.remain;S.status='running';saveNow();}fillAdmin();};
+$('#bEnd').onclick=()=>{if(S.status!=='celebrating'&&confirm('إنهاء الجولة الآن وإعلان الفائز؟')){finishRound();$('#admin').classList.remove('show');}};
+$('#bRestart').onclick=()=>{if(confirm('تصفير نقاط الجولة الحالية والبدء من جديد؟')){readAdmin();$('#winner').classList.remove('show');newRound(S.round);fillAdmin();}};
+$('#tSmall').onclick=()=>testGift(1,'Rose',false);
+$('#tMid').onclick=()=>testGift(99,'Medium Gift',false);
+$('#tBig').onclick=()=>testGift(500,'Big Gift',false);
+$('#tCombo').onclick=()=>testGift(1,'Rose',true);
+$('#rChoices').onclick=()=>{if(confirm('مسح اختيارات كل المشاهدين؟')){S.choices={};saveNow();}};
+$('#rHist').onclick=()=>{if(confirm('مسح سجل الجولات نهائياً؟')){history=[];LS.set('afr_hist',history);renderHist();}};
+$('#rLog').onclick=()=>{glog=[];LS.set('afr_log',glog);renderLog();};
+$('#rPass').onclick=()=>{const p=prompt('كلمة المرور الجديدة:');if(p){cfg.pass=p;saveCfg();alert('تم');}};
+$('#bSave').onclick=()=>{const before=cfg.user+'|'+cfg.key;readAdmin();if(cfg.mode==='live'&&before!==cfg.user+'|'+cfg.key)applyMode();
+ OVR=parseOvr();resetPos();layout();rankDirty=true;$('#admin').classList.remove('show');};
+$('#tCountry').innerHTML=COUNTRIES.map(c=>`<option value="${c.id}">${c.flag} ${c.ar}</option>`).join('');
+$('#aCmds').innerHTML=COUNTRIES.map(c=>`${c.flag} !${c.cmds[0]} &nbsp;أو&nbsp; !${c.cmds.find(k=>/[\u0600-\u06FF]/.test(k))}`).join('<br>');
+
+if(!S||!S.pts){S=null;newRound(1);}
+buildLanes();layout();resetPos();
+window.addEventListener('resize',()=>setTimeout(layout,150));
+window.addEventListener('orientationchange',()=>setTimeout(layout,300));
+applyMode();renderRank();if(S.status==='celebrating')showWinner();
+let hx=0;setInterval(()=>{hx=(hx+1)%COUNTRIES.length;const c=COUNTRIES[hx];const ar=c.cmds.find(k=>/[\u0600-\u06FF]/.test(k));$('#hEx').textContent=(hx%2?'!'+ar:'!'+c.cmds[0])+' '+c.flag;},2500);
+setInterval(tick,250);tick();requestAnimationFrame(frame);
+</script>
+</body>
+</html>
